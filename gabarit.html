@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes dictées</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff0f6;--ink:#5a1238;--dot:#ffc9df;--side:#ffe3ef;--pk:#ff5fa2;--fu:#e0187a;--gold:#ffc94d;
+--hp:#ffc4de;--hg:#c5ecd0;--hy:#fff2a0;--hb:#bfe0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b0c1f;--ink:#ffe3f0;--dot:#4a1a35;--side:#3d1229}}
+:root[data-theme="dark"]{--bg:#2b0c1f;--ink:#ffe3f0;--dot:#4a1a35;--side:#3d1229}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Quicksand',sans-serif;font-weight:600;color:var(--ink);min-height:100%;background:var(--bg) radial-gradient(circle,var(--dot) 3px,transparent 3.5px) 0 0/30px 30px;position:relative}
+#sp{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#sp i{position:absolute;font-style:normal;color:var(--gold);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
+@keyframes sh{to{background-position:200% 0}}
+#app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+h1,h2{font-family:'Pacifico',cursive;font-weight:400;margin:0}
+.logo{font-size:clamp(38px,8vw,72px);text-align:center;margin:20px 0 6px;background:linear-gradient(90deg,#e0187a,#ff8fc0,#ffc94d,#ff8fc0,#e0187a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 5s linear infinite}
+.sub{text-align:center;font-size:18px;margin:0 0 30px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.mc{border:4px dotted #fff;border-radius:34px;padding:28px 20px;text-align:center;cursor:pointer;font:inherit;color:#5a1238;box-shadow:0 8px 0 #f08fb6,0 14px 24px #e0187a33;transition:transform .2s}
+.mc:hover,.mc:focus-visible{transform:translateY(-5px) rotate(-1.5deg)}
+.mc b{display:block;font-family:'Pacifico';font-weight:400;font-size:26px;margin:8px 0}
+.mc span.e{font-size:54px}
+.mc:nth-child(1){background:#ffc2dc}.mc:nth-child(2){background:#ffd9a8}.mc:nth-child(3){background:#e2c8ff}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h2{font-size:30px;flex:1}
+.btn{border:0;border-radius:999px;background:var(--pk);color:#fff;font:inherit;font-weight:700;padding:9px 18px;cursor:pointer;box-shadow:0 4px 0 #c4106a}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.alt{background:#fff;color:var(--fu);box-shadow:0 4px 0 #f3a6c8}
+.lay{display:grid;grid-template-columns:290px 1fr;gap:20px;align-items:start}
+@media(max-width:800px){.lay{grid-template-columns:1fr}}
+.side{background:var(--side);border-radius:24px;padding:12px;border:3px dotted #fff}
+details{margin-bottom:6px}summary{cursor:pointer;font-family:'Pacifico';font-size:20px;padding:6px 8px;color:var(--fu)}
+.it{display:block;width:100%;text-align:left;border:0;background:#fff;color:#5a1238;font:inherit;border-radius:14px;padding:8px 10px;margin:4px 0;cursor:pointer}
+.it:hover{background:#ffd3e6}.it.on{background:var(--pk);color:#fff}
+.paper{background:#fff;color:#2a1a22;border-radius:22px;padding:20px 24px;box-shadow:0 6px 0 #f3a6c8;margin-bottom:16px}
+.paper h3{margin:0 0 8px;font-size:15px;color:var(--fu)}
+.dict{font-size:20px;line-height:2;margin:0}
+.w{border-radius:6px;padding:1px 2px;cursor:pointer}.w:hover{outline:2px dashed #ff5fa2}
+.leg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.leg span{border-radius:999px;padding:4px 12px;font-size:14px;color:#2a1a22}
+.hint{font-size:14px;margin:0 0 12px}
+table.bar{width:100%;border-collapse:collapse;background:#fff;color:#000;font-family:'Quicksand',sans-serif;border:3px solid #2b2224}
+.bar td{border:3px solid #2b2224;padding:22px 18px;text-align:center;vertical-align:middle;outline:none}
+.bar td.l{width:24%;color:#ff3b3b;font-weight:700;font-size:21px;line-height:1.35}
+.bar td.m{font-weight:600;font-size:21px;line-height:1.5}
+.bar td.s{width:11%}
+.bar td:focus{background:#fff6fa}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:3px dotted #fff;border-radius:999px;padding:9px 20px;font:inherit;font-weight:700;background:#ffc2dc;color:#5a1238;cursor:pointer}
+.tab.on{background:var(--fu);color:#fff}
+iframe{width:100%;height:78vh;border:0;border-radius:14px;background:#fff}
+.back{background:none;border:0;font:inherit;color:var(--fu);cursor:pointer;font-weight:700}
+@media(prefers-reduced-motion:reduce){#sp i,.logo{animation:none}.mc{transition:none}}
+@media print{body{background:#fff}body *{visibility:hidden}#sheet,#sheet *{visibility:visible}#sheet{position:absolute;left:0;top:0;width:100%}.paper{box-shadow:none;border:1px solid #ddd}.w:hover{outline:0}}
+</style></head><body>
+<div id="sp"></div><div id="app"></div>
+<script>
+const DATA=__DATA__;
+const $a=document.getElementById('app'),C={p:'var(--hp)',g:'var(--hg)',y:'var(--hy)',b:'var(--hb)'};
+const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const S={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+for(let i=0;i<26;i++){const s=E('i','','✦');s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${10+Math.random()*16}px;animation-delay:${Math.random()*3}s`;document.getElementById('sp').append(s)}
+let cur={textes:null,baremes:null,fichiers:{cat:'dictees',i:null}};
+const LAB=['Je sais écrire correctement les mots appris','Je sais faire l’accord entre le verbe et son sujet','Je sais faire l’accord dans le groupe nominal','Je sais différencier les homophones'];
+function paint(s,c){s.dataset.c=c;const a=[...c],n=a.length;s.style.background=!n?'':n==1?C[a[0]]:'linear-gradient(to bottom,'+a.map((x,i)=>`${C[x]} ${i*100/n}% ${(i+1)*100/n}%`).join(',')+')'}
+function side(kind){
+  const sd=E('div','side');
+  [1,2,3,4,5].forEach(p=>{const d=E('details','');d.open=cur[kind]?DATA.weeks.find(w=>w.id==cur[kind]).per==p:p==1;d.append(E('summary','','Période '+p));
+    DATA.weeks.filter(w=>w.per==p).forEach(w=>{const b=E('button','it'+(cur[kind]==w.id?' on':''),`S${w.wk} · ${w.title}`);b.onclick=()=>{cur[kind]=w.id;render()};d.append(b)});sd.append(d)});
+  return sd}
+function head(t,btns){const h=E('div','top');const b=E('button','back','← Menu');b.onclick=()=>location.hash='menu';h.append(b,E('h2','',t));btns.forEach(x=>h.append(x));return h}
+function btn(t,f,alt){const b=E('button','btn'+(alt?' alt':''),t);b.onclick=f;return b}
+function menu(){
+  $a.append(E('h1','logo','Mes dictées ✨'),E('p','sub','Textes, barèmes et fichiers à imprimer, tout au même endroit 💖'));
+  const m=E('div','menu');
+  [['textes','🌸','Textes colorés','Tous les textes, mots surlignés'],['baremes','📝','Barèmes','Prêts à imprimer, modifiables'],['fichiers','🖨️','Fichiers à imprimer','Dictées, mots, textes à trous']].forEach(([h,e,t,d])=>{const b=E('button','mc',`<span class="e">${e}</span><b>${t}</b>${d}`);b.onclick=()=>location.hash=h;m.append(b)});
+  $a.append(m)}
+function textes(){
+  const w=cur.textes&&DATA.weeks.find(x=>x.id==cur.textes);
+  $a.append(head('Textes des dictées',w?[btn('Imprimer',()=>window.print()),btn('Effacer mes changements',()=>{S.d('ov:'+w.id);render()},1)]:[]));
+  const l=E('div','lay');l.append(side('textes'));const r=E('div');
+  if(!w)r.append(E('div','paper','Choisis une dictée dans la liste 🌷'));else{
+    const sh=E('div');sh.id='sheet';
+    sh.append(E('h2','',w.title));
+    sh.append(E('p','hint',`Période ${w.per} · Semaine ${w.wk} — clique sur un mot pour changer sa couleur.`));
+    const lg=E('div','leg');[['p','Mots à apprendre'],['g','Homophones'],['y','Accord verbe/sujet'],['b','Accord dans le GN']].forEach(([c,t])=>{const s=E('span','',t);s.style.background=C[c];lg.append(s)});sh.append(lg);
+    let ov={};try{ov=JSON.parse(S.g('ov:'+w.id)||'{}')}catch(e){}
+    w.texts.forEach(tx=>{const c=E('div','paper');const h=E('h3','',tx.k=='Bilan'?'Dictée bilan':tx.k);
+      const cp=btn('Copier',async()=>{try{await navigator.clipboard.writeText(tx.t.map(t=>typeof t=='string'?t:t[0]).join(''));cp.textContent='Copié ✓'}catch(e){cp.textContent='Non copié'}},1);cp.style.cssText='float:right;padding:3px 12px;font-size:13px';
+      const p=E('p','dict');
+      tx.t.forEach((t,i)=>{if(typeof t=='string'){p.append(t);return}const k=tx.k+i,s=E('span','w',t[0]);paint(s,k in ov?ov[k]:t[1]);
+        s.onclick=()=>{const L=['','p','y','b','g'],n=L[(L.indexOf(s.dataset.c)+1)%5];paint(s,n);ov[k]=n;S.s('ov:'+w.id,JSON.stringify(ov))};p.append(s)});
+      c.append(cp,h,p);sh.append(c)});
+    r.append(sh)}
+  l.append(r);$a.append(l)}
+function baremes(){
+  const w=cur.baremes&&DATA.weeks.find(x=>x.id==cur.baremes);
+  $a.append(head('Barèmes',w?[btn('Imprimer',()=>window.print()),btn('Réinitialiser',()=>{for(let r=0;r<4;r++)S.d(`b:${w.id}:${r}`);render()},1)]:[]));
+  const l=E('div','lay');l.append(side('baremes'));const r=E('div');
+  if(!w)r.append(E('div','paper','Choisis un barème dans la liste 🎀'));else{
+    r.append(E('p','hint',`${w.title} — Période ${w.per}, semaine ${w.wk}. Clique dans une case pour la modifier.`));
+    const t=E('table','bar');t.id='sheet';
+    for(let i=0;i<4;i++){const tr=E('tr');const a=E('td','l',LAB[i]),m=E('td','m'),s=E('td','s');
+      m.textContent=S.g(`b:${w.id}:${i}`)??w.bareme[i];
+      [a,m].forEach(x=>x.contentEditable='true');m.oninput=()=>S.s(`b:${w.id}:${i}`,m.textContent);
+      tr.append(a,m,s);t.append(tr)}
+    r.append(t)}
+  l.append(r);$a.append(l)}
+const urls={};
+function pdfUrl(f){if(!urls[f.n]){const b=atob(f.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);urls[f.n]=URL.createObjectURL(new Blob([u],{type:'application/pdf'}))}return urls[f.n]}
+function fichiers(){
+  const f=cur.fichiers;$a.append(head('Fichiers à imprimer',[]));
+  const tb=E('div','tabs');[['dictees','Dictées'],['mots','Mots à apprendre'],['trous','Textes à trous']].forEach(([k,t])=>{const b=E('button','tab'+(f.cat==k?' on':''),t);b.onclick=()=>{f.cat=k;f.i=null;render()};tb.append(b)});$a.append(tb);
+  const l=E('div','lay'),sd=E('div','side');
+  DATA.files[f.cat].forEach((x,i)=>{const b=E('button','it'+(f.i===i?' on':''),x.n);b.onclick=()=>{f.i=i;render()};sd.append(b)});
+  const r=E('div');
+  if(f.i===null)r.append(E('div','paper','Choisis un fichier 🖨️'));else{
+    const x=DATA.files[f.cat][f.i],u=pdfUrl(x),fr=E('iframe');fr.src=u;fr.title=x.n;
+    const bar=E('div','top');bar.append(btn('Imprimer',()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){window.open(u,'_blank')}}));
+    const a=E('a','btn alt','Ouvrir dans un onglet');a.href=u;a.target='_blank';a.style.textDecoration='none';bar.append(a);r.append(bar,fr)}
+  l.append(sd,r);$a.append(l)}
+function render(){const h=location.hash.slice(1);$a.innerHTML='';({textes,baremes,fichiers}[h]||menu)();scrollTo(0,0)}
+addEventListener('hashchange',render);render();
+</script></body></html>
